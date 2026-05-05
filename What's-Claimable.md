@@ -1,0 +1,97 @@
+# What's Claimable
+
+After a complete run, the summary may show a "Reveals that returned no key" line with a category breakdown. This page explains what each category means and which are recoverable.
+
+The tool categorizes each unrevealed entry by inspecting its `tpk.machine_name` (the internal identifier Humble uses for each key type).
+
+---
+
+## ✅ Recoverable categories
+
+### `choice` — Modern Humble Choice content
+
+**Pattern**: `*_choice_steam`, `*_row_choice_steam`, `*_naeu_choice_steam`, `*_choice_epic_keyless`, and the typo'd `*_hoice_steam`.
+
+These are subscription games where the key hasn't been allocated yet on Humble's side. The tool can claim them via either:
+
+- `--claim-choice` — fast, API-only, two-step POST flow
+- `--browser-claim` — slower, drives the membership page UI, catches cases the API path can't
+
+**If you see `choice: N` in the summary**, re-run with one of those flags:
+
+```bash
+humble-bundle-keys --browser-claim --max-claims 200 -v
+```
+
+### `monthly` — Legacy Humble Monthly
+
+**Pattern**: `*_monthly_steam`.
+
+Pre-Choice subscription games. Most are pre-allocated and handled by the default reveal flow without any extra flag.
+
+A small number get stuck in a "Humble says I claimed this but no key materializes" state. Causes:
+
+- The key was gifted to a friend and Humble's bookkeeping wasn't updated
+- The game was refunded/removed but the row still exists
+- The key expired upstream and Humble hasn't cleaned the entry
+
+**These need a Humble support ticket** — the tool can't fix them.
+
+---
+
+## ❌ Structurally unrecoverable categories
+
+### `keyless` — Epic Games "keyless" delivery
+
+**Pattern**: `*_epic_keyless`.
+
+Some games are delivered to your Epic Games library directly — no key exists. Humble's UI shows a "Get on Epic" button that links your accounts. There is nothing to extract into a CSV.
+
+### `freegame` — Free-game promos
+
+**Pattern**: `*_freegame_steam`.
+
+Promotional free-game claims (e.g. "DESYNC", "Kingdom: Classic" giveaways). These use a different redemption endpoint. Rare enough that support hasn't been needed yet.
+
+**If you care about these**, file a feature request with the order's `product.machine_name`.
+
+### `softwarebundle` — Audio/software vendor bundles
+
+**Pattern**: `*_softwarebundle`.
+
+Audio software bundles (Mixcraft, Voltage Modular, etc.) use vendor-specific redemption flows that vary per publisher. Each vendor has its own activation page, account creation requirements, and license delivery.
+
+**Must be claimed manually** on the vendor's site.
+
+### `voucher` — Store-credit vouchers
+
+**Pattern**: `*_voucher`, `*_giftcard`.
+
+Store-credit vouchers (e.g. "Synty Store $10 USD Voucher") are URLs/codes for the vendor's storefront, not Steam-shaped keys.
+
+### `bundle` — Plain bundle key (should already work)
+
+**Pattern**: `*_bundle_steam`, `*_bundle_<other>`.
+
+Regular Humble Bundle game keys. These *should* work via the default reveal flow. If `bundle: N` shows up in the summary, that's unexpected — open an issue with the affected `tpk.machine_name`.
+
+### `other` — Unrecognized
+
+Anything that doesn't match a known pattern. Paste the line into a GitHub issue and we'll add it to the categorizer.
+
+---
+
+## The bigger picture
+
+| Category | Auto-claimable? | Action needed |
+| --- | --- | --- |
+| `choice` | ✅ | Re-run with `--browser-claim` |
+| `monthly` | ⚠️ Most work | Stuck ones need Humble support |
+| `bundle` | ✅ Should work | File an issue if it doesn't |
+| `freegame` | ❌ Not yet | Feature request |
+| `keyless` | ❌ No key exists | Nothing to do |
+| `softwarebundle` | ❌ Vendor-specific | Claim manually |
+| `voucher` | ❌ Not a game key | Claim manually |
+| `other` | ❓ Unknown | File an issue |
+
+After a complete `humble-bundle-keys --browser-claim` run, you'll see most of your library in the CSV. The holdouts in the summary are categorized so you know which need follow-up vs. which are inherent to how Humble distributes that specific item.
