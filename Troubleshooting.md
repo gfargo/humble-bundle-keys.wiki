@@ -8,7 +8,7 @@
 
 **Fix**: Re-run without `--headless`. Since v0.2.5, the tool auto-flips to headed mode when state will mutate, but if you've overridden somewhere, use `--no-headless` explicitly.
 
-**Note**: A handful of one-off 403s on a large account (e.g. 1 out of ~200 orders) is normal — Humble's WAF occasionally flags individual fetches. A re-run usually clears them. Worry only if the rate is ≥1% of orders or if the same game fails on every run.
+**Note**: Individual transient 403s are now automatically retried (up to 3 attempts with exponential backoff). A single 403 in a large run is normal and usually resolves on retry without user intervention. Worry only if the same game fails consistently across multiple runs.
 
 ---
 
@@ -52,7 +52,9 @@ humble-bundle-keys diagnose --membership-page <slug> -v
 
 Read the categorization in the summary. Most of these are structurally not auto-redeemable (vouchers, keyless, software bundles). See [[What's Claimable]] for the full breakdown.
 
-The `choice` category is fixable via `--browser-claim`.
+The `choice` category is fixable via `--browser-claim`. The summary now prints a copy-pasteable re-run command with the exact flags and membership slug needed.
+
+**Note**: Entries categorized as `softwarebundle`, `voucher`, `keyless`, or `freegame` are now pre-skipped before attempting a reveal POST — they won't appear as errors or silent-no-key entries. Instead, they show up in a separate "Pre-skipped" line in the summary.
 
 ---
 

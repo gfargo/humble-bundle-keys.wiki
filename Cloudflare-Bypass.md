@@ -50,6 +50,12 @@ If you somehow end up making POSTs from headless mode, you'll see:
 
 This is Cloudflare's challenge template. The run summary will show "0 keys revealed, N errors" with the HTML snippet in the error details.
 
+## Automatic retry for transient 403s
+
+Even in headed mode, Cloudflare occasionally challenges a single request in an otherwise-successful run (e.g. 1 out of ~200 reveal POSTs). The tool now automatically retries 403 responses up to 3 times with exponential backoff (1s, then 2s delay). This resolves most transient challenges without user intervention.
+
+If a 403 persists after all retries, it's recorded as an error in the summary. Consistent 403s on the same game across multiple runs may indicate a deeper issue worth investigating.
+
 ## Headless Chromium also gets flagged
 
 Even the `page.evaluate("fetch(...)")` trick doesn't help in headless mode — Cloudflare detects headless Chromium regardless of how the fetch is initiated. The browser must be headed (visible window) for state-changing operations.

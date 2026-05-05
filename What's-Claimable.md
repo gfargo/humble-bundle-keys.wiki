@@ -17,9 +17,13 @@ These are subscription games where the key hasn't been allocated yet on Humble's
 - `--claim-choice` — fast, API-only, two-step POST flow
 - `--browser-claim` — slower, drives the membership page UI, catches cases the API path can't
 
-**If you see `choice: N` in the summary**, re-run with one of those flags:
+**If you see `choice: N` in the summary**, the tool now prints a copy-pasteable re-run command:
 
 ```bash
+# The summary will suggest something like:
+humble-bundle-keys --claim-choice --membership-only august-2023
+
+# Or for multiple months:
 humble-bundle-keys --browser-claim --max-claims 200 -v
 ```
 
@@ -41,6 +45,8 @@ A small number get stuck in a "Humble says I claimed this but no key materialize
 
 ## ❌ Structurally unrecoverable categories
 
+> **Note**: These categories are now **pre-skipped** before attempting a reveal POST. They won't appear as errors or silent-no-key entries — instead they show up in a separate "Pre-skipped (vendor/keyless)" line in the summary. This saves ~1s per entry that would otherwise be a wasted round-trip.
+
 ### `keyless` — Epic Games "keyless" delivery
 
 **Pattern**: `*_epic_keyless`.
@@ -53,7 +59,7 @@ Some games are delivered to your Epic Games library directly — no key exists. 
 
 Promotional free-game claims (e.g. "DESYNC", "Kingdom: Classic" giveaways). These use a different redemption endpoint. Rare enough that support hasn't been needed yet.
 
-**If you care about these**, file a feature request with the order's `product.machine_name`.
+**If you care about these**, the summary now lists each freegame entry with its `machine_name` — include that in a feature request.
 
 ### `softwarebundle` — Audio/software vendor bundles
 

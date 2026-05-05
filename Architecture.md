@@ -76,6 +76,12 @@ Drives Chromium directly through the full claim UI flow.
 
 See [[Cloudflare Bypass]] for the full explanation. In short: all state-changing POSTs must go through a real headed browser because Cloudflare fingerprints TLS handshakes and rejects Playwright's bare `APIRequestContext` as bot traffic.
 
+Individual transient 403s are automatically retried up to 3 times with exponential backoff (1s, 2s delays). This handles the observed pattern where Cloudflare occasionally challenges a single request in an otherwise-successful run.
+
+### Pre-skip for structural keytypes
+
+Before attempting a reveal POST, the tool checks each tpk's `machine_name` against known structurally-unrecoverable categories (`softwarebundle`, `voucher`, `keyless`, `freegame`). Entries in these categories are pre-skipped, saving ~1s per entry that would otherwise result in a wasted round-trip with no key returned.
+
 ### Order cache
 
 **Module**: `humble_bundle_keys/_orders_cache.py`

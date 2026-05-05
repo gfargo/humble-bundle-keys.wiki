@@ -15,6 +15,8 @@ The basic flow. Hits Humble's private JSON API to list all your orders, pulls me
 - Legacy Humble Monthly subscription games you'd previously selected but never clicked Redeem on
 - Humble Choice keys that were already revealed
 
+**Pre-skips**: Entries categorized as `softwarebundle`, `voucher`, `keyless`, or `freegame` are automatically skipped before attempting a reveal POST (they use different redemption flows and would return no key). This saves time on accounts with many non-Steam entries.
+
 **When to use**: Always. This is the baseline that runs on every invocation.
 
 ---
