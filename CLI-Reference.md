@@ -11,7 +11,9 @@ humble-bundle-keys [OPTIONS]
 | Flag | Description |
 | --- | --- |
 | `--dry-run` | Read-only mode. Walk everything, don't click Redeem, don't claim Choice games. Use this first. |
-| `--no-reveal` | Extract metadata only — don't click Redeem on hidden keys. |
+| `--no-reveal` | Extract metadata only — don't click Redeem (or Reveal, on the redesigned site) on hidden keys. Already-revealed keys are still extracted. |
+| `--scraper MODE` | `auto` (default), `api`, `library` or `dom`. See [Scraper selection](#scraper-selection). |
+| `--expiring-within DAYS` | After the run, list unrevealed keys whose reveal deadline is within DAYS days, soonest first, and count keys that already expired unrevealed. Default: 30. `0` turns the list off. |
 | `-v` / `-vv` | Bump console verbosity. The on-disk log always captures DEBUG regardless. |
 | `-y` / `--yes` | Skip confirmation prompts (for CI/scheduled use). |
 
@@ -20,9 +22,9 @@ humble-bundle-keys [OPTIONS]
 | Flag | Description |
 | --- | --- |
 | `--claim-choice` | Run the API-based two-step Choice claim flow. |
-| `--browser-claim` | Drive `/membership/<slug>` pages in the browser to claim games. |
-| `--membership-only SLUG` | With `--browser-claim`, restrict to one month (e.g. `december-2025`). Useful for testing. |
-| `--max-claims N` | Hard cap on Choice claims per run. Default: 25. |
+| `--browser-claim` | Old site: drive `/membership/<slug>` pages in the browser to claim games. Redesigned site: needs `--membership-only`, and reveals that month's keys on `/home/library`. |
+| `--membership-only SLUG` | With `--browser-claim`, restrict to one month (e.g. `may-2025`). Required on the redesigned site. A value that isn't `<month>-<year>` is rejected before the browser starts (exit code 2). |
+| `--max-claims N` | Hard cap on Choice claims per run. Default: 100. On the redesigned site it caps Reveal clicks, not rows. |
 | `--claim-delay-s N` | Polite delay between claims. Default: 3.0 seconds. |
 
 ## Output flags
@@ -30,9 +32,24 @@ humble-bundle-keys [OPTIONS]
 | Flag | Description |
 | --- | --- |
 | `-o PATH` / `--output PATH` | Custom CSV path. Default: `./humble-bundle-keys.csv` |
-| `--merge` | Merge with existing CSV at `--output` instead of overwriting. |
+| `--merge` | Merge with existing CSV at `--output` instead of overwriting. Rows written before Humble's redesign are matched to the new library's rows, and older CSVs gain the `key_status` column. See [[Output Format]]. |
+
+## Scraper selection
+
+`--scraper` picks how the library is read:
+
+| Value | Behaviour |
+| --- | --- |
+| `auto` (default) | Try the JSON API; if it fails (it returns 404 on the redesigned site), read the redesigned library pages; if those are unavailable, fall back to the DOM scraper. |
+| `api` | JSON API only (old site). Fails loudly on error. |
+| `library` | Read every key on the redesigned `/home/library` pages in one request. Read-only: never reveals keys. Use `--browser-claim --membership-only <month>` to reveal. |
+| `dom` | Scrape the old `/home/keys` table. On the redesigned site `/home/keys` redirects to `/home/library`; the scraper notices and stops within seconds, pointing to `--scraper library`. |
+
+See [[Redesigned Site]] for what changed in November 2026.
 
 ## Cache flags
+
+These apply to the API path only.
 
 | Flag | Description |
 | --- | --- |
@@ -52,7 +69,19 @@ humble-bundle-keys [OPTIONS]
 | Flag | Description |
 | --- | --- |
 | `--force-login` | Discard the saved session and log in fresh. |
-| `--no-interactive` | Don't open a browser window for login (requires `HUMBLE_SESSION_COOKIE`). |
+| `--no-interactive` | Don't open a browser window for login. Needs `HUMBLE_SESSION_COOKIE` or a valid saved session; fails otherwise. |
+| `--storage-state PATH` | Where the saved session lives. Default: `~/.humble-bundle-keys/storage_state.json`. |
+
+## Other flags
+
+| Flag | Description |
+| --- | --- |
+| `--headless` / `--no-headless` | Run the scraping browser headless (default). First-time login is always headed. |
+| `--polite-delay-ms N` | Delay between key reveals on the API path, in ms. Default: 800. |
+| `--expand-bundles` | DOM scraper (old site): also click "GET MY GAMES" / "REDEEM ALL ON YOUR ACCOUNT" for bundles still pending claim. Off by default. |
+| `--max-pages N` | DOM scraper: stop after N pages. For debugging. |
+| `--debug-dir PATH` | Save screenshots and HTML dumps here when scraping hits an error. |
+| `--version` | Print the version and exit. |
 
 ## Subcommands
 
@@ -66,8 +95,14 @@ humble-bundle-keys diagnose [OPTIONS]
 
 | Flag | Description |
 | --- | --- |
-| `--membership-page SLUG` | Also capture a specific membership page (e.g. `march-2026`). |
+| `-o PATH` / `--output-dir PATH` | Where to write `diagnose-<timestamp>/`. Default: `./humble-diagnose` |
+| `-p N` / `--pages N` | Pages of the keys table to capture. Default: 2. |
+| `--headless` / `--no-headless` | Default headless; forced off with `--membership-page`. |
+| `--membership-page SLUG` | Also capture a specific membership page (e.g. `march-2026`) in a headed browser. |
+| `--membership-wait-s N` | How long to keep the membership browser open. Default: 600. |
 | `-v` | Verbose output during capture. |
+
+> `diagnose` captures the old `/home/keys` table and `/membership/<slug>` pages. On the redesigned site `/home/keys` redirects to `/home/library`, so the capture is of whatever page that lands on, and it hasn't been updated for the new library yet.
 
 Produces a `humble-diagnose/diagnose-<timestamp>/` directory with:
 - `raw/` — contains real keys, for local debugging only
@@ -86,7 +121,7 @@ humble-bundle-keys logout
 
 | Variable | Description |
 | --- | --- |
-| `HUMBLE_SESSION_COOKIE` | Your `_simpleauth_sess` cookie value. Takes precedence over saved session. |
+| `HUMBLE_SESSION_COOKIE` | Your `_simpleauth_sess` cookie value. Takes precedence over saved session. See [[Authentication]] for the redesigned site's Ory login. |
 
 ## Examples
 
@@ -94,17 +129,24 @@ humble-bundle-keys logout
 # First-time safe preview
 humble-bundle-keys --dry-run -v
 
-# Standard extraction (reveals pre-allocated keys)
+# Standard extraction. Old site: reveals pre-allocated keys.
+# Redesigned site: reads every key in /home/library, reveals nothing.
 humble-bundle-keys -v
 
-# Full coverage: all three modes
+# Redesigned site: whole library, merged into an older CSV
+humble-bundle-keys --scraper library --merge
+
+# Reveal one month's keys (works on both sites)
+humble-bundle-keys --browser-claim --membership-only may-2025 -v
+
+# Warn about keys whose reveal deadline is within 60 days
+humble-bundle-keys --expiring-within 60
+
+# Old site, full coverage: all three modes
 humble-bundle-keys --browser-claim --max-claims 200 --merge -v
 
-# Claim only one specific month
-humble-bundle-keys --browser-claim --membership-only march-2026 -v
-
 # CI/scheduled run with no prompts
-HUMBLE_SESSION_COOKIE='...' humble-bundle-keys --browser-claim -y --max-claims 50
+HUMBLE_SESSION_COOKIE='...' humble-bundle-keys --browser-claim --membership-only may-2025 -y --max-claims 50
 
 # Clear cache and do a fresh run
 humble-bundle-keys --clear-cache -v

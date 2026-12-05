@@ -12,14 +12,23 @@
 
 ---
 
-### "Auth error: /home/keys is still redirecting to login"
+### "Timed out waiting for login" / every run asks you to log in again
 
-Sometimes Humble inserts a region/age-gate page after login.
+**On v0.6.0 or older**: upgrade to v0.7.0. Humble's November 2026 redesign sends `/home/keys` to `/home/library`, and older versions treat that as signed out. See [[Redesigned Site]].
 
-**Fix**:
-1. Open `https://www.humblebundle.com/home/keys` in your normal browser
+**On v0.7.0**: the error ends with `Last page: …`. If it's `auth.humblebundle.com`, finish the login (including any 2FA email) within 5 minutes. Otherwise Humble may be showing a region/age gate:
+
+1. Open `https://www.humblebundle.com/home/library` in your normal browser
 2. Click through whatever gate it shows
 3. Then: `humble-bundle-keys logout && humble-bundle-keys`
+
+More in [[Authentication]].
+
+---
+
+### "0 rows" or "nothing for the DOM scraper to read" on the redesigned site
+
+Humble's library moved to `/home/library` in November 2026 and the old order API returns 404. Upgrade to v0.7.0 and run without `--scraper` (or with `--scraper library`). `--scraper api` and `--scraper dom` only work on the old site. See [[Redesigned Site]].
 
 ---
 

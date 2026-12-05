@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Quick Start]]
 - [[Authentication]]
+- [[Redesigned Site]]
 
 ## Usage
 

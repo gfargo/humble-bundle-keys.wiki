@@ -22,10 +22,11 @@ It does **not** log into Steam. It stays inside humblebundle.com so the security
 - [[Installation]] — Install the tool and its dependencies
 - [[Quick Start]] — Your first run, from login to CSV
 - [[Authentication]] — How sessions work, CI usage, troubleshooting login
+- [[Redesigned Site]] — What changed when Humble moved to `/home/library` (November 2026) and how v0.7.0 handles it
 
 ### Usage
 
-- [[Extraction Modes]] — The three modes and when to use each
+- [[Extraction Modes]] — The extraction modes, on the old and redesigned site, and when to use each
 - [[CLI Reference]] — All flags, subcommands, and options
 - [[Output Format]] — CSV columns and what they mean
 
@@ -36,7 +37,7 @@ It does **not** log into Steam. It stays inside humblebundle.com so the security
 
 ### Architecture & Internals
 
-- [[Architecture]] — How the three modes fit together
+- [[Architecture]] — How the extraction paths fit together
 - [[Choice Claim Flow]] — The reverse-engineered API contract for Humble Choice
 - [[Cloudflare Bypass]] — Why headed mode is required for POSTs
 
