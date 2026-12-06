@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.3. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.4. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -25,11 +25,11 @@ Download the package for your system from the [latest GitHub release](https://gi
 | Linux x64 (glibc 2.35+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 | Linux arm64 (glibc 2.39+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 
-Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.3):
+Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.4):
 
 ```bash
-shasum -a 256 -c humble-bundle-keys-0.8.3-desktop-SHA256SUMS.txt --ignore-missing   # macOS
-sha256sum -c humble-bundle-keys-0.8.3-desktop-SHA256SUMS.txt --ignore-missing       # Linux
+shasum -a 256 -c humble-bundle-keys-0.8.4-desktop-SHA256SUMS.txt --ignore-missing   # macOS
+sha256sum -c humble-bundle-keys-0.8.4-desktop-SHA256SUMS.txt --ignore-missing       # Linux
 ```
 
 **The builds aren't code-signed yet**, so the first launch shows a warning:
@@ -79,7 +79,7 @@ The session is saved to `~/.humble-bundle-keys/storage_state.json`, the same fil
 
 If the file you choose already exists, the export merges into it, so keys saved by an earlier run (from the app or the CLI) are kept. The columns are the same as the CLI's; see [[Output Format]].
 
-When it finishes, the status line says how many keys it saved, where, and how long it took. If it fails, it says so and the Activity panel says what to do next.
+When it finishes, the status line says how many keys it saved, where, and how long it took. The Activity panel also gives the split, for example "Saved 12 keys to keys.csv. 6 revealed, 4 unrevealed, 2 expired.", counted the same way as the table's filter chips (v0.8.4+). **Open a CSV…** reports the same split. If the export fails, the status line says so and the Activity panel says what to do next.
 
 The app remembers the last CSV it wrote and shows it again the next time it opens. **Open a CSV…** loads any CSV the tool wrote, including one from the CLI.
 
