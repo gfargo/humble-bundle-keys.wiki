@@ -15,7 +15,7 @@ humble-bundle-keys diagnose --library-item <content-id-or-link> -v
 humble-bundle-keys diagnose --membership-page march-2026 -v
 ```
 
-Library capture and `--library-item` need **v0.7.1 or later** (`uv tool upgrade humble-bundle-keys` or `pip install -U humble-bundle-keys`). v0.7.0 and older load `/home/keys`, get redirected, and save a single snapshot.
+Library capture and `--library-item` need **v0.7.2 or later** (`uv tool upgrade humble-bundle-keys` or `pip install -U humble-bundle-keys`). v0.7.0 and older load `/home/keys`, get redirected, and save a single snapshot. v0.7.1 captures the library, but a page's `api/*.json` list data can belong to the page before it.
 
 ## What it captures
 
