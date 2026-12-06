@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.2. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.3. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -25,11 +25,11 @@ Download the package for your system from the [latest GitHub release](https://gi
 | Linux x64 (glibc 2.35+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 | Linux arm64 (glibc 2.39+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 
-Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.2):
+Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.3):
 
 ```bash
-shasum -a 256 -c humble-bundle-keys-0.8.2-desktop-SHA256SUMS.txt --ignore-missing   # macOS
-sha256sum -c humble-bundle-keys-0.8.2-desktop-SHA256SUMS.txt --ignore-missing       # Linux
+shasum -a 256 -c humble-bundle-keys-0.8.3-desktop-SHA256SUMS.txt --ignore-missing   # macOS
+sha256sum -c humble-bundle-keys-0.8.3-desktop-SHA256SUMS.txt --ignore-missing       # Linux
 ```
 
 **The builds aren't code-signed yet**, so the first launch shows a warning:
