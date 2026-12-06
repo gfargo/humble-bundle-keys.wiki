@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Quick Start]]
+- [[Desktop App]]
 - [[Authentication]]
 - [[Redesigned Site]]
 

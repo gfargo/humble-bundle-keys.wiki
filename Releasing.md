@@ -18,6 +18,8 @@ This triggers the `.github/workflows/release.yml` pipeline:
 4. Create a GitHub Release with the wheel attached
 5. Release notes pulled from `CHANGELOG.md`
 
+The same tag also triggers `.github/workflows/desktop.yml` (v0.8.0+). It builds the [[Desktop App]] with PyInstaller on macOS (arm64, x64), Windows (x64) and Linux (x64, arm64), installs or runs each package and smoke-tests it, and then attaches every package plus `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt` to the release. Its `release` job waits up to 30 minutes for `release.yml` to create the release, and uploads with `--clobber`, so re-running the job replaces the files. Details: [packaging/README.md](https://github.com/gfargo/humble-bundle-keys/blob/main/packaging/README.md).
+
 ## Version bumping
 
 Version must be updated in two places (the release workflow checks they match):
@@ -37,6 +39,7 @@ Publishing uses [PyPI trusted publishing](https://docs.pypi.org/trusted-publishe
 4. `CHANGELOG.md` updated with user-visible changes
 5. PR merged to `main`
 6. Tag pushed
+7. After the tag: the **Desktop app** workflow attached all 14 packages and the SHA256SUMS file to the release
 
 ## Versioning
 

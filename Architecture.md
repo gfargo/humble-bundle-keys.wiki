@@ -179,7 +179,9 @@ humble_bundle_keys/
 ├── __init__.py           Package version
 ├── __main__.py           python -m humble_bundle_keys
 ├── cli.py                argparse + subcommand dispatch + summary + expiry report
-├── auth.py               Persisted-session login (Ory cookie detection), env-var fallback
+├── flows.py              Scan, claim and export flows shared by the CLI and the app (progress and confirm callbacks)
+├── gui/                  Desktop app: pywebview window (app.py), its page (index.html), table rows (rows.py)
+├── auth.py               Persisted-session login (Ory cookie detection), env-var fallback, browser channel choice
 ├── api.py                ApiScraper — JSON API path (old site)
 ├── nextjs_choice.py      Library scan + Choice month reveals on the Next.js site
 ├── choice.py             ChoiceClaimer — two-step Choice claim via API (old site)

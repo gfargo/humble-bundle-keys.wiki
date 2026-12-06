@@ -118,11 +118,26 @@ Delete the saved session.
 humble-bundle-keys logout
 ```
 
+### `gui`
+
+v0.8.0+. Open the desktop app. Needs the `[gui]` extra (`pip install 'humble-bundle-keys[gui]'`).
+
+```bash
+humble-bundle-keys gui
+```
+
+| Flag | Description |
+| --- | --- |
+| `--debug` | Enable the web inspector. |
+
+See [[Desktop App]].
+
 ## Environment variables
 
 | Variable | Description |
 | --- | --- |
 | `HUMBLE_SESSION_COOKIE` | Your `_simpleauth_sess` cookie value. Takes precedence over saved session. See [[Authentication]] for the redesigned site's Ory login. |
+| `HUMBLE_BROWSER` | v0.8.0+. Which browser to drive: `chrome`, `msedge`, `chromium` (Playwright's own), or another Playwright channel such as `chrome-beta`. Default: Chrome, then Edge, then Playwright's Chromium. |
 
 ## Examples
 

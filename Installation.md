@@ -3,7 +3,9 @@
 ## Requirements
 
 - **Python 3.10+** (tested on 3.10, 3.11, 3.12)
-- **Chromium** (auto-installed via Playwright)
+- **A Chromium browser**: your installed Google Chrome or Microsoft Edge is used first (v0.8.0+). With neither, run `playwright install chromium`.
+
+> **Don't want Python?** Download the desktop app from the [latest release](https://github.com/gfargo/humble-bundle-keys/releases/latest) instead. See [[Desktop App]].
 
 ## Install with uv (recommended)
 
@@ -38,6 +40,15 @@ pip install -e ".[dev]"
 # Install the browser engine:
 playwright install chromium
 ```
+
+## Desktop app from PyPI
+
+```bash
+pip install 'humble-bundle-keys[gui]'
+humble-bundle-keys gui
+```
+
+On Linux, also install a webview backend: `pip install 'pywebview[qt]'`. See [[Desktop App]].
 
 ## Verify installation
 

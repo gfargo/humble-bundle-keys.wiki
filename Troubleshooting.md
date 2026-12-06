@@ -106,6 +106,12 @@ To speed things up:
 
 ---
 
+### Desktop app problems
+
+Gatekeeper and SmartScreen warnings, a blank window on Linux, and "No browser found" are covered on [Desktop App → Troubleshooting](Desktop-App#troubleshooting).
+
+---
+
 ## Getting help
 
 If none of the above fixes your issue:
