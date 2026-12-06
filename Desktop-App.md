@@ -1,12 +1,12 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.1, which reworded the window and moved the reveal confirmation into it.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
 - **Sign in** to Humble once. The session is saved and shared with the CLI.
 - **Export my keys**: read every key in your library and save it as a CSV. If the file already exists, the export merges into it.
-- Show the keys in a table you can search and filter by status (revealed, unrevealed, expired).
+- Show **Your keys** in a table you can search and filter by status (Revealed, Unrevealed, Expired).
 - List **Expiring soon**: unrevealed keys whose reveal deadline falls within the next 7, 30, 90 or 365 days.
 - **Reveal a Choice month**, after you confirm.
 
@@ -51,7 +51,7 @@ On Linux, pywebview also needs a webview backend. Either run `pip install 'pyweb
 
 ## Browser
 
-The app doesn't bundle a browser. It drives your installed **Google Chrome** or **Microsoft Edge**, in that order. If neither is installed, it offers to download Playwright's Chromium (about 150 MB, once). Linux arm64 always needs this, because Google ships no Chrome for it. The download goes to the usual per-user folder:
+The app doesn't bundle a browser. It drives your installed **Google Chrome** or **Microsoft Edge**, in that order. If neither is installed, it asks **Download a browser for the app?** and offers to download Playwright's Chromium (about 150 MB, once). Linux arm64 always needs this, because Google ships no Chrome for it. The download goes to the usual per-user folder:
 
 - macOS: `~/Library/Caches/ms-playwright`
 - Linux: `~/.cache/ms-playwright`
@@ -65,13 +65,17 @@ The `HUMBLE_BROWSER` environment variable picks the browser here, the same as in
 
 ### Sign in
 
-Click **Sign in**. If there's no saved session, or it has expired, a browser window opens. Sign in there; two-factor authentication works as usual. The window closes on its own when you're done.
+Click **Sign in**. If there's no saved session, or it has expired, a browser window opens on Humble's sign-in page. Sign in there, including your 2FA code if Humble asks for one. The window closes on its own when you're done, and you have 5 minutes. Don't close it yourself: that cancels the sign-in.
 
-The session is saved to `~/.humble-bundle-keys/storage_state.json`, the same file the CLI uses, so one sign-in covers both. **Sign out** deletes it, like `humble-bundle-keys logout`. See [[Authentication]].
+Once you're signed in, the header shows **Signed in since** and a date, and the button reads **Check sign-in**.
+
+The session is saved to `~/.humble-bundle-keys/storage_state.json`, the same file the CLI uses, so one sign-in covers both. **Sign out** deletes it, like `humble-bundle-keys logout`.
+
+> Up to v0.8.1 the window could close a few seconds after the password, before Humble asked for the 2FA code. The fix is in [#19](https://github.com/gfargo/humble-bundle-keys/pull/19) and ships in the next release. See [[Authentication]].
 
 ### Export my keys
 
-**Export my keys** asks where to save the CSV, then reads your whole library in the background. **It reveals nothing**: keys you haven't revealed on Humble appear without a key.
+**Export my keys** asks where to save the CSV, then reads your whole library in the background. A status line beside the buttons shows what it's doing and for how long; large libraries take a few minutes. **It reveals nothing**: keys you haven't revealed on Humble appear without a key.
 
 If the file you choose already exists, the export merges into it, so keys saved by an earlier run (from the app or the CLI) are kept. The columns are the same as the CLI's; see [[Output Format]].
 
@@ -85,8 +89,8 @@ The box above the table lists unrevealed keys whose reveal deadline falls within
 
 **This changes your Humble account.** A revealed key can't be un-revealed. See [[What's Claimable]] for what a reveal can and can't recover.
 
-1. Under **Reveal a Choice month**, pick a month. The list shows months in the loaded CSV that have unrevealed keys. To enter one by hand, pick **Another month…** and type a slug like `may-2025`.
-2. Click **Reveal this month…**. The app asks for confirmation before it changes anything.
+1. Under **Reveal a Choice month**, pick a month. The list shows months in the loaded CSV that have unrevealed keys, with the month whose keys expire first selected. To enter one by hand, pick **Another month…** (**Choose a month…** when no CSV is loaded) and type a month like `May 2025`.
+2. Click **Reveal this month…**. Before any browser opens, the app asks **Reveal \<month\>?** and says how many keys it will reveal. **Keep hidden** (or Esc) cancels; **Reveal N keys** goes ahead. Humble counts a game as claimed once its key is shown.
 3. A visible browser window opens and reveals that month's keys. It has to be visible because Humble rejects reveals from a hidden browser (see [[Cloudflare Bypass]]). It waits about 3 seconds between reveals.
 4. The new keys are merged into the current CSV. If no CSV is open yet, the app asks where to save one. If you cancel that, the keys stay on screen but aren't saved.
 
@@ -117,7 +121,8 @@ See [[CLI Reference]].
 | Windows: "Windows protected your PC" | **More info → Run anyway**. |
 | `humble-bundle-keys gui` says it needs pywebview | `pip install 'humble-bundle-keys[gui]'` |
 | Linux, from pip: the window doesn't open or is blank | Install a webview backend: `pip install 'pywebview[qt]'`. |
-| "No browser found" | Accept the Chromium download, or install Chrome or Edge. |
+| "Download a browser for the app?" | Neither Chrome nor Edge is installed. Accept the Chromium download, or install one of them. |
+| The browser closed before you entered the 2FA code | Fixed in [#19](https://github.com/gfargo/humble-bundle-keys/pull/19), in the next release. |
 | Sign-in keeps asking again | Click **Sign out**, then **Sign in**. See [[Authentication]]. |
 | Anything else | Check the run log above, then see [[Troubleshooting]]. |
 
