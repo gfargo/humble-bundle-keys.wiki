@@ -99,11 +99,11 @@ humble-bundle-keys diagnose [OPTIONS]
 | `-p N` / `--pages N` | Pages of the keys table (or the redesigned library list) to capture. Default: 2. |
 | `--headless` / `--no-headless` | Default headless; forced off with `--membership-page`. |
 | `--membership-page SLUG` | Also capture a specific membership page (e.g. `march-2026`) in a headed browser. |
-| `--library-item ID` | Redesigned site: also save `/home/library/content/<ID>`, the page with the item's Reveal button. Takes the id or the full link. Read-only. |
+| `--library-item ID` | v0.7.1+. Redesigned site: also save `/home/library/content/<ID>`, the page with the item's Reveal button. Takes the id or the full link. Read-only. |
 | `--membership-wait-s N` | How long to keep the membership browser open. Default: 600. |
 | `-v` | Verbose output during capture. |
 
-> On the redesigned site `/home/keys` redirects to `/home/library`; `diagnose` follows the redirect and captures the library instead (releases after v0.7.0). See [[Diagnose Command]].
+> On the redesigned site `/home/keys` redirects to `/home/library`; `diagnose` follows the redirect and captures the library instead (v0.7.1 and later). See [[Diagnose Command]].
 
 Produces a `humble-diagnose/diagnose-<timestamp>/` directory with:
 - `raw/` — contains real keys, for local debugging only

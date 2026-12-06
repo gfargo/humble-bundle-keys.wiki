@@ -15,7 +15,7 @@ humble-bundle-keys diagnose --library-item <content-id-or-link> -v
 humble-bundle-keys diagnose --membership-page march-2026 -v
 ```
 
-Library capture needs a release newer than v0.7.0. v0.7.0 and older load `/home/keys`, get redirected, and save a single snapshot.
+Library capture and `--library-item` need **v0.7.1 or later** (`uv tool upgrade humble-bundle-keys` or `pip install -U humble-bundle-keys`). v0.7.0 and older load `/home/keys`, get redirected, and save a single snapshot.
 
 ## What it captures
 
