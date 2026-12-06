@@ -71,7 +71,7 @@ Once you're signed in, the header shows **Signed in since** and a date, and the 
 
 The session is saved to `~/.humble-bundle-keys/storage_state.json`, the same file the CLI uses, so one sign-in covers both. **Sign out** deletes it, like `humble-bundle-keys logout`.
 
-> Up to v0.8.1 the window could close a few seconds after the password, before Humble asked for the 2FA code. The fix is in [#19](https://github.com/gfargo/humble-bundle-keys/pull/19) and ships in the next release. See [[Authentication]].
+> Up to v0.8.1 the window could close a few seconds after the password, before Humble asked for the 2FA code. Fixed in v0.8.2 ([#19](https://github.com/gfargo/humble-bundle-keys/pull/19)): update if you're on an older version. See [[Authentication]].
 
 ### Export my keys
 
@@ -122,7 +122,7 @@ See [[CLI Reference]].
 | `humble-bundle-keys gui` says it needs pywebview | `pip install 'humble-bundle-keys[gui]'` |
 | Linux, from pip: the window doesn't open or is blank | Install a webview backend: `pip install 'pywebview[qt]'`. |
 | "Download a browser for the app?" | Neither Chrome nor Edge is installed. Accept the Chromium download, or install one of them. |
-| The browser closed before you entered the 2FA code | Fixed in [#19](https://github.com/gfargo/humble-bundle-keys/pull/19), in the next release. |
+| The browser closed before you entered the 2FA code | Update to v0.8.2 or later ([#19](https://github.com/gfargo/humble-bundle-keys/pull/19)). |
 | Sign-in keeps asking again | Click **Sign out**, then **Sign in**. See [[Authentication]]. |
 | Anything else | Check the run log above, then see [[Troubleshooting]]. |
 
