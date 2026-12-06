@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.1, which reworded the window and moved the reveal confirmation into it.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.2. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -25,11 +25,11 @@ Download the package for your system from the [latest GitHub release](https://gi
 | Linux x64 (glibc 2.35+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 | Linux arm64 (glibc 2.39+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 
-Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it:
+Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.2):
 
 ```bash
-shasum -a 256 -c humble-bundle-keys-0.8.0-desktop-SHA256SUMS.txt --ignore-missing   # macOS
-sha256sum -c humble-bundle-keys-0.8.0-desktop-SHA256SUMS.txt --ignore-missing       # Linux
+shasum -a 256 -c humble-bundle-keys-0.8.2-desktop-SHA256SUMS.txt --ignore-missing   # macOS
+sha256sum -c humble-bundle-keys-0.8.2-desktop-SHA256SUMS.txt --ignore-missing       # Linux
 ```
 
 **The builds aren't code-signed yet**, so the first launch shows a warning:
@@ -65,7 +65,7 @@ The `HUMBLE_BROWSER` environment variable picks the browser here, the same as in
 
 ### Sign in
 
-Click **Sign in**. If there's no saved session, or it has expired, a browser window opens on Humble's sign-in page. Sign in there, including your 2FA code if Humble asks for one. The window closes on its own when you're done, and you have 5 minutes. Don't close it yourself: that cancels the sign-in.
+Click **Sign in**. If there's no saved session, or it has expired, a browser window opens on Humble's sign-in page. Sign in there, including your 2FA code if Humble asks for one. The window closes on its own when you're done, and you have 5 minutes. Don't close it yourself: that cancels the sign-in, and the Activity panel says "The sign-in window was closed before you finished signing in."
 
 Once you're signed in, the header shows **Signed in since** and a date, and the button reads **Check sign-in**.
 
@@ -79,7 +79,13 @@ The session is saved to `~/.humble-bundle-keys/storage_state.json`, the same fil
 
 If the file you choose already exists, the export merges into it, so keys saved by an earlier run (from the app or the CLI) are kept. The columns are the same as the CLI's; see [[Output Format]].
 
+When it finishes, the status line says how many keys it saved, where, and how long it took. If it fails, it says so and the Activity panel says what to do next.
+
 The app remembers the last CSV it wrote and shows it again the next time it opens. **Open a CSV…** loads any CSV the tool wrote, including one from the CLI.
+
+### Your keys
+
+The table shows each key's **Title**, **Store** (Steam, GOG, Epic...), **Bundle**, **Status** (Revealed, Unrevealed or Expired) and **Reveal by** (the deadline, or — if there is none). Click a column heading to sort by it. The search box matches titles and bundles; the chips filter by status and show how many keys each has. With nothing loaded, the table offers **Export my keys** and **Open a CSV…**.
 
 ### Expiring soon
 
@@ -96,11 +102,11 @@ The box above the table lists unrevealed keys whose reveal deadline falls within
 
 This is the same flow as `humble-bundle-keys --browser-claim --membership-only <month>`. See [[Choice Claim Flow]].
 
-Only one action runs at a time. Starting another while one is running shows "Another action is still running."
+Only one action runs at a time: the buttons are disabled while one is running.
 
 ## Logs
 
-The **Activity** panel shows progress. Each session's full debug log is written to `~/.humble-bundle-keys/runs/run-<timestamp>.log`, alongside the CLI's logs; the newest 20 are kept. Attach the log when you [file an issue](https://github.com/gfargo/humble-bundle-keys/issues).
+The **Activity** panel shows progress in plain words, and what to do when something fails. When an error has no plainer explanation, the message gives the path to the run log. Each session's full debug log is written to `~/.humble-bundle-keys/runs/run-<timestamp>.log`, alongside the CLI's logs; the newest 20 are kept. Attach the log when you [file an issue](https://github.com/gfargo/humble-bundle-keys/issues).
 
 ## What's CLI-only
 
@@ -123,6 +129,9 @@ See [[CLI Reference]].
 | Linux, from pip: the window doesn't open or is blank | Install a webview backend: `pip install 'pywebview[qt]'`. |
 | "Download a browser for the app?" | Neither Chrome nor Edge is installed. Accept the Chromium download, or install one of them. |
 | The browser closed before you entered the 2FA code | Update to v0.8.2 or later ([#19](https://github.com/gfargo/humble-bundle-keys/pull/19)). |
+| "The sign-in window was closed before you finished signing in." | The window was closed by hand. Click **Sign in** again and leave the window open until it closes by itself. |
+| "Sign-in timed out." | The login took more than 5 minutes. Click **Sign in** and finish within 5 minutes, 2FA code included. |
+| "Couldn't read your library. Humble's pages didn't look the way the app expects…" | Humble may have changed its site. Try again in a few minutes; if it keeps happening, update the app and [file an issue](https://github.com/gfargo/humble-bundle-keys/issues) with the run log. |
 | Sign-in keeps asking again | Click **Sign out**, then **Sign in**. See [[Authentication]]. |
 | Anything else | Check the run log above, then see [[Troubleshooting]]. |
 
