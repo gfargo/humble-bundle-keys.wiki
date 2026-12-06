@@ -61,9 +61,9 @@ humble-diagnose/diagnose-<timestamp>/
 ├── safe-to-share/          ← Sanitized. Safe to attach to issues.
 │   ├── api/
 │   │   └── ...
-│   ├── library-item/
-│   │   └── ...
-│   ├── membership/
+│   ├── library-item/       (HTML only)
+│   │   └── content.html
+│   ├── membership/         (HTML only)
 │   │   └── ...
 │   ├── page-01.html
 │   ├── page-01.png
@@ -88,6 +88,7 @@ The `safe-to-share/` copy has all sensitive data replaced:
 | Set-Cookie header | Stripped entirely |
 | Authorization header | Stripped entirely |
 | CSRF-Prevention-Token header | Stripped entirely |
+| Screenshots of the library item and membership pages | Left out (they show the revealed key on screen) |
 | X-CSRF-Token header | Stripped entirely |
 | X-CSRFToken header | Stripped entirely |
 | X-XSRF-Token header | Stripped entirely |
