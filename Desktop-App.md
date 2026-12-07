@@ -20,10 +20,13 @@ Download the package for your system from the [latest GitHub release](https://gi
 
 | System | Packages |
 | --- | --- |
-| macOS 11+ (Apple silicon and Intel) | `.dmg`, `.zip` |
+| macOS 11+, Apple silicon (M1 and later) | `-macos-arm64.dmg`, `-macos-arm64.zip` |
+| macOS 11+, Intel | `-macos-x64.dmg`, `-macos-x64.zip` |
 | Windows 10+ (x64) | `-setup.exe` (installs per user, no admin needed), portable `.zip` |
 | Linux x64 (glibc 2.35+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 | Linux arm64 (glibc 2.39+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
+
+**On a Mac, pick the build for your chip.** Apple menu → **About This Mac**: "Chip: Apple M…" means Apple silicon (`arm64`), "Processor: … Intel" means Intel (`x64`). The Intel build does run on Apple silicon, through Rosetta, but so does the Chrome it opens: the sign-in window lags by seconds and reading your library can time out.
 
 Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.4):
 
@@ -132,6 +135,7 @@ See [[CLI Reference]].
 | "The sign-in window was closed before you finished signing in." | The window was closed by hand. Click **Sign in** again and leave the window open until it closes by itself. |
 | "Sign-in timed out." | The login took more than 5 minutes. Click **Sign in** and finish within 5 minutes, 2FA code included. |
 | "Couldn't read your library. Humble's pages didn't look the way the app expects…" | Humble may have changed its site. Try again in a few minutes; if it keeps happening, update the app and [file an issue](https://github.com/gfargo/humble-bundle-keys/issues) with the run log. |
+| Mac: the sign-in window takes seconds to react, or the export fails with "Couldn't read your library" | On an Apple silicon Mac you may have the Intel build. Check the chip in **About This Mac**, and install the `-macos-arm64.dmg` instead. Your sign-in and CSV files are kept. |
 | Sign-in keeps asking again | Click **Sign out**, then **Sign in**. See [[Authentication]]. |
 | Anything else | Check the run log above, then see [[Troubleshooting]]. |
 
