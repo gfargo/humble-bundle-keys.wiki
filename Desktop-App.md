@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.5. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.9.0. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -107,9 +107,34 @@ This is the same flow as `humble-bundle-keys --browser-claim --membership-only <
 
 Only one action runs at a time: the buttons are disabled while one is running.
 
+### Updates
+
+From v0.9.0 the app checks GitHub for a newer release when it opens, at most once a day. It doesn't download or install anything: the builds aren't code-signed, so the app can't safely replace itself. When a newer version is out:
+
+- the footer shows **Get version X**, which opens the release page;
+- the Activity panel names the file for your computer, for example `humble-bundle-keys-0.9.1-macos-arm64.dmg`. An Intel build running on an Apple silicon Mac is pointed at the arm64 file.
+
+Download it, install it over the old one, and your sign-in and CSV files are kept. To check at any time, use **Check for Updates…** (in the **Humble Bundle Keys** menu on macOS, in **Help** on Windows and Linux) or **Check now** in the About panel. To turn the launch check off, untick **Check for updates when the app opens** in About. The check sends one request to `api.github.com` with the app's version in the User-Agent, nothing else.
+
+A pip install gets the same check and is told to run `pip install --upgrade 'humble-bundle-keys[gui]'`.
+
+### About and the menus
+
+**About** (in the footer, or **Help → About Humble Bundle Keys**) shows the version, what the app does, its licence, links to the source and this page, and ways to support the app: **Sponsor on GitHub** and **Work with me**.
+
+The menu bar has:
+
+| Menu | Items |
+| --- | --- |
+| File | Open a CSV…, Export My Keys… |
+| Help | Humble Bundle Keys Help (this page), Report a Problem…, Open Log Folder, Sponsor on GitHub…, Work with Me…, About Humble Bundle Keys |
+| Humble Bundle Keys (macOS) | Check for Updates… |
+
+Edit and View keep their usual items, so copy and paste work in the table and the Activity panel. The menu items have no keyboard shortcuts: pywebview can't attach them.
+
 ## Logs
 
-The **Activity** panel shows progress in plain words, and what to do when something fails. When an error has no plainer explanation, the message gives the path to the run log. Each session's full debug log is written to `~/.humble-bundle-keys/runs/run-<timestamp>.log`, alongside the CLI's logs; the newest 20 are kept. Attach the log when you [file an issue](https://github.com/gfargo/humble-bundle-keys/issues).
+The **Activity** panel shows progress in plain words, and what to do when something fails. When an error has no plainer explanation, the message gives the path to the run log. Each session's full debug log is written to `~/.humble-bundle-keys/runs/run-<timestamp>.log`, alongside the CLI's logs; the newest 20 are kept. **Help → Open Log Folder** opens that folder. **Help → Report a Problem…** opens a new GitHub issue with the app version and your system filled in; it doesn't attach the log. The log lists your game titles and the Humble pages the app opened, so read it before you attach it.
 
 ## What's CLI-only
 
@@ -136,6 +161,7 @@ See [[CLI Reference]].
 | "Sign-in timed out." | The login took more than 5 minutes. Click **Sign in** and finish within 5 minutes, 2FA code included. |
 | "Couldn't read your library. Humble's pages didn't look the way the app expects…" | Humble may have changed its site. Try again in a few minutes; if it keeps happening, update the app and [file an issue](https://github.com/gfargo/humble-bundle-keys/issues) with the run log. |
 | Mac: the sign-in window takes seconds to react, or the export fails with "Couldn't read your library" | On an Apple silicon Mac you may have the Intel build. Check the chip in **About This Mac**, and install the `-macos-arm64.dmg` instead. Your sign-in and CSV files are kept. |
+| "Couldn't check for updates. GitHub didn't answer." | The computer is offline, or GitHub is rate-limiting requests from your network. Try **Check now** later, or look at the [releases page](https://github.com/gfargo/humble-bundle-keys/releases). |
 | Sign-in keeps asking again | Click **Sign out**, then **Sign in**. See [[Authentication]]. |
 | Anything else | Check the run log above, then see [[Troubleshooting]]. |
 
