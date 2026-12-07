@@ -12,7 +12,9 @@ On first run, the tool opens a headed Chromium window at `https://www.humblebund
 ~/.humble-bundle-keys/storage_state.json
 ```
 
-Every later run reuses this session silently: no browser window, no interaction needed. The session typically lasts 1–4 weeks before Humble expires it.
+Every later run reuses this session silently: no browser window, no interaction needed. The session typically lasts 1–4 weeks before Humble expires it. Before using it, the tool asks Humble's login service whether the session is still active; if not, it opens the login window again.
+
+> Up to v0.8.4 that check only looked at the library page after 2 seconds. The redesigned site sends a signed-out reader to the login page from JavaScript, sometimes later, so an expired session could pass: the desktop app said "Signed in." without opening a window, then the export failed with "Couldn't read your library" on `auth.humblebundle.com/login`. Fixed in v0.8.5 ([#22](https://github.com/gfargo/humble-bundle-keys/pull/22)). On older versions, sign out and sign in again.
 
 ### Login on the redesigned site (Ory)
 

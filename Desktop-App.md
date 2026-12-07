@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.4. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.8.5. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -26,13 +26,13 @@ Download the package for your system from the [latest GitHub release](https://gi
 | Linux x64 (glibc 2.35+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 | Linux arm64 (glibc 2.39+) | `.AppImage`, `.deb`, `.rpm`, `.tar.gz` |
 
-**On a Mac, pick the build for your chip.** Apple menu → **About This Mac**: "Chip: Apple M…" means Apple silicon (`arm64`), "Processor: … Intel" means Intel (`x64`). The Intel build does run on Apple silicon, through Rosetta, but so does the Chrome it opens: the sign-in window lags by seconds and reading your library can time out.
+**On a Mac, pick the build for your chip.** Apple menu → **About This Mac**: "Chip: Apple M…" means Apple silicon (`arm64`), "Processor: … Intel" means Intel (`x64`). The Intel build does run on Apple silicon, through Rosetta, but so does the Chrome it opens: the sign-in window lags by seconds and reading your library can time out. From v0.8.5 the app warns about this in the Activity panel when it opens, and names the file to download instead.
 
-Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.4):
+Each release also includes `humble-bundle-keys-<version>-desktop-SHA256SUMS.txt`. To check a download against it (here for v0.8.5):
 
 ```bash
-shasum -a 256 -c humble-bundle-keys-0.8.4-desktop-SHA256SUMS.txt --ignore-missing   # macOS
-sha256sum -c humble-bundle-keys-0.8.4-desktop-SHA256SUMS.txt --ignore-missing       # Linux
+shasum -a 256 -c humble-bundle-keys-0.8.5-desktop-SHA256SUMS.txt --ignore-missing   # macOS
+sha256sum -c humble-bundle-keys-0.8.5-desktop-SHA256SUMS.txt --ignore-missing       # Linux
 ```
 
 **The builds aren't code-signed yet**, so the first launch shows a warning:
