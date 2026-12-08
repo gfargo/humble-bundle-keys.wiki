@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.9.2. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.10.0. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel. v0.10.0 added revealing one key at a time.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -8,7 +8,7 @@ The desktop app is a small window over the same code the CLI runs. It can:
 - **Export my keys**: read every key in your library and save it as a CSV. If the file already exists, the export merges into it.
 - Show **Your keys** in a table you can search and filter by status (Revealed, Unrevealed, Expired).
 - List **Expiring soon**: unrevealed keys whose reveal deadline falls within the next 7, 30, 90 or 365 days.
-- **Reveal a Choice month**, after you confirm.
+- **Reveal one key**, or **a whole Choice month**, after you confirm.
 
 It reads the redesigned library (`/home/library`), the same as `humble-bundle-keys --scraper library`. See [[Redesigned Site]].
 
@@ -96,7 +96,19 @@ The table shows each key's **Title**, **Store** (Steam, GOG, Epic...), **Bundle*
 
 ### Expiring soon
 
-The box above the table lists unrevealed keys whose reveal deadline falls within the window you choose (7, 30, 90 or 365 days), soonest first. Revealed keys and keys already past their deadline aren't listed. The deadlines come from the CSV's `redemption_deadline` column; see [[Output Format]].
+The box above the table lists unrevealed keys whose reveal deadline falls within the window you choose (7, 30, 90 or 365 days), soonest first. Revealed keys and keys already past their deadline aren't listed. The deadlines come from the CSV's `redemption_deadline` column; see [[Output Format]]. Each key has **Reveal key…** (see below) and, for a Choice or Monthly key, **Reveal month…**.
+
+### Reveal one key
+
+From v0.10.0, every unrevealed key in the table has a **Reveal…** link under its status, and every key in Expiring soon has **Reveal key…**.
+
+**This changes your Humble account.** A revealed key can't be un-revealed.
+
+1. Click **Reveal…** (or **Reveal key…**). Before any browser opens, the app asks **Reveal \<game\>?** and names the bundle it came from. **Keep hidden** (or Esc) cancels; **Reveal key** goes ahead.
+2. A visible browser window opens on that key's page in your Humble library, clicks Reveal, reads the key and closes. If the key was already revealed on humblebundle.com, the app reads it without clicking anything.
+3. The key is merged into the current CSV and shown beside the buttons, where you can select and copy it. If no CSV is open yet, the app asks where to save one.
+
+This works for Choice, Monthly and bundle keys alike. The link only appears on rows that point to their own page in your library, which every export from v0.7 on does. A CSV written before v0.7 has no such links: click **Export my keys** again to get them. If Humble's page has no reveal button the app recognises, the Activity panel says so; you can still reveal that key on humblebundle.com.
 
 ### Reveal a Choice month
 
