@@ -12,7 +12,7 @@ The desktop app is a small window over the same code the CLI runs. It can:
 
 It reads the redesigned library (`/home/library`), the same as `humble-bundle-keys --scraper library`. See [[Redesigned Site]].
 
-![The Humble Bundle Keys window after an export of a sample library: 12 keys saved, three keys in Expiring soon, the key table with 6 revealed, 4 unrevealed and 2 expired, and the Activity panel.](images/desktop-app-main.png)
+![The desktop app after an export of a sample library: 12 keys saved, three keys in Expiring soon with Reveal key… and Reveal month… links, the key table with 6 revealed, 4 unrevealed and 2 expired, a Reveal… link under each unrevealed key, and the Activity panel.](images/desktop-app-main.png)
 
 *The window after an export, on a sample CSV with invented keys.*
 
@@ -105,6 +105,9 @@ From v0.10.0, every unrevealed key in the table has a **Reveal…** link under i
 **This changes your Humble account.** A revealed key can't be un-revealed.
 
 1. Click **Reveal…** (or **Reveal key…**). Before any browser opens, the app asks **Reveal \<game\>?** and names the bundle it came from. **Keep hidden** (or Esc) cancels; **Reveal key** goes ahead.
+
+   ![The app asking Reveal Pentiment? The dialog names May 2025 Humble Choice, says Humble then counts the game as claimed and that a browser window opens for a few seconds, and has Keep hidden focused next to a blue Reveal key button.](images/desktop-app-reveal-key.png)
+
 2. A visible browser window opens on that key's page in your Humble library, clicks Reveal, reads the key and closes. If the key was already revealed on humblebundle.com, the app reads it without clicking anything.
 3. The key is merged into the current CSV and shown beside the buttons, where you can select and copy it. If no CSV is open yet, the app asks where to save one.
 
