@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.9.0. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.9.2. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -11,6 +11,10 @@ The desktop app is a small window over the same code the CLI runs. It can:
 - **Reveal a Choice month**, after you confirm.
 
 It reads the redesigned library (`/home/library`), the same as `humble-bundle-keys --scraper library`. See [[Redesigned Site]].
+
+![The Humble Bundle Keys window after an export of a sample library: 12 keys saved, three keys in Expiring soon, the key table with 6 revealed, 4 unrevealed and 2 expired, and the Activity panel.](images/desktop-app-main.png)
+
+*The window after an export, on a sample CSV with invented keys.*
 
 ## Install
 
@@ -121,6 +125,8 @@ A pip install gets the same check and is told to run `pip install --upgrade 'hum
 ### About and the menus
 
 **About** (in the footer, or **Help → About Humble Bundle Keys**) shows the version, what the app does, its licence, links to the source and this page, and ways to support the app: **Sponsor on GitHub** and **Work with me**.
+
+![The About panel: the app icon, version 0.9.2 by @gfargo, what the app does, Sponsor on GitHub and Work with me, and an update check that says 0.9.2 is the latest version.](images/desktop-app-about.png)
 
 The menu bar has:
 
