@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.10.0. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel. v0.10.0 added revealing one key at a time.
+> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.10.1. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel. v0.10.0 added revealing one key at a time. v0.10.1 made titles open their Humble page and made a failed reveal say what the page showed.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -92,7 +92,7 @@ The app remembers the last CSV it wrote and shows it again the next time it open
 
 ### Your keys
 
-The table shows each key's **Title**, **Store** (Steam, GOG, Epic...), **Bundle**, **Status** (Revealed, Unrevealed or Expired) and **Reveal by** (the deadline, or — if there is none). Click a column heading to sort by it. The search box matches titles and bundles; the chips filter by status and show how many keys each has. With nothing loaded, the table offers **Export my keys** and **Open a CSV…**.
+The table shows each key's **Title**, **Store** (Steam, GOG, Epic...), **Bundle**, **Status** (Revealed, Unrevealed or Expired) and **Reveal by** (the deadline, or — if there is none). Click a column heading to sort by it. Click a game's title (marked ↗) to open that key's page on humblebundle.com in your browser; titles in Expiring soon work the same way. The search box matches titles and bundles; the chips filter by status and show how many keys each has. With nothing loaded, the table offers **Export my keys** and **Open a CSV…**.
 
 ### Expiring soon
 
@@ -111,7 +111,7 @@ From v0.10.0, every unrevealed key in the table has a **Reveal…** link under i
 2. A visible browser window opens on that key's page in your Humble library, clicks Reveal, reads the key and closes. If the key was already revealed on humblebundle.com, the app reads it without clicking anything.
 3. The key is merged into the current CSV and shown beside the buttons, where you can select and copy it. If no CSV is open yet, the app asks where to save one.
 
-This works for Choice, Monthly and bundle keys alike. The link only appears on rows that point to their own page in your library, which every export from v0.7 on does. A CSV written before v0.7 has no such links: click **Export my keys** again to get them. If Humble's page has no reveal button the app recognises, the Activity panel says so; you can still reveal that key on humblebundle.com.
+This works for Choice, Monthly and bundle keys alike. The link only appears on rows that point to their own page in your library, which every export from v0.7 on does. A CSV written before v0.7 has no such links: click **Export my keys** again to get them. The app looks for Humble's Reveal button for up to 10 seconds. If it finds none, the Activity panel says what the page showed instead. "Page not found" usually means your sign-in has expired (click **Check sign-in**) or Humble has moved that entry (click **Export my keys** again). You can always click the title to open the page and reveal the key on humblebundle.com.
 
 ### Reveal a Choice month
 
