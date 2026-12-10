@@ -21,7 +21,7 @@ It does **not** log into Steam. It stays inside humblebundle.com so the security
 
 - [[Installation]] — Install the tool and its dependencies
 - [[Quick Start]] — Your first run, from login to CSV
-- [[Desktop App]] — The window app (v0.8.0, preview): standalone downloads, sign in, export, expiring keys, reveal a month
+- [[Desktop App]] — The window app (preview): standalone downloads, sign in, export, expiring keys, reveal one key or a Choice month
 - [[Authentication]] — How sessions work, CI usage, troubleshooting login
 - [[Redesigned Site]] — What changed when Humble moved to `/home/library` (November 2026) and how v0.7.0 handles it
 

@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview, new in v0.8.0.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.10.2. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel. v0.10.0 added revealing one key at a time. v0.10.1 made titles open their Humble page and made a failed reveal say what the page showed. v0.10.2 labels copies of the same game.
+> **Preview.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.10.3. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel. v0.10.0 added revealing one key at a time. v0.10.1 made titles open their Humble page and made a failed reveal say what the page showed. v0.10.2 labels copies of the same game. v0.10.3 makes the reveal dialog name which copy it reveals.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -106,7 +106,7 @@ From v0.10.0, every unrevealed key in the table has a **Reveal…** link under i
 
 **This changes your Humble account.** A revealed key can't be un-revealed.
 
-1. Click **Reveal…** (or **Reveal key…**). Before any browser opens, the app asks **Reveal \<game\>?** and names the bundle it came from. **Keep hidden** (or Esc) cancels; **Reveal key** goes ahead.
+1. Click **Reveal…** (or **Reveal key…**). Before any browser opens, the app asks **Reveal \<game\>?** and names the bundle it came from. When Humble lists the game more than once in that bundle, the question names the copy too, for example **Reveal Hades II (copy 2 of 2)?**, so you know which key you are revealing. **Keep hidden** (or Esc) cancels; **Reveal key** goes ahead.
 
    ![The app asking Reveal Pentiment? The dialog names May 2025 Humble Choice, says Humble then counts the game as claimed and that a browser window opens for a few seconds, and has Keep hidden focused next to a blue Reveal key button.](images/desktop-app-reveal-key.png)
 
