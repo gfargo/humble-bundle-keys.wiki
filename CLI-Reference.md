@@ -12,7 +12,7 @@ humble-bundle-keys [OPTIONS]
 | --- | --- |
 | `--dry-run` | Read-only mode. Walk everything, don't click Redeem, don't claim Choice games. Use this first. |
 | `--no-reveal` | Extract metadata only — don't click Redeem (or Reveal, on the redesigned site) on hidden keys. Already-revealed keys are still extracted. |
-| `--scraper MODE` | `auto` (default), `api`, `library` or `dom`. See [Scraper selection](#scraper-selection). |
+| `--scraper MODE` | `auto` (default), `api` or `library`. See [Scraper selection](#scraper-selection). |
 | `--expiring-within DAYS` | After the run, list unrevealed keys whose reveal deadline is within DAYS days, soonest first, and count keys that already expired unrevealed. Default: 30. `0` turns the list off. |
 | `-v` / `-vv` | Bump console verbosity. The on-disk log always captures DEBUG regardless. |
 | `-y` / `--yes` | Skip confirmation prompts (for CI/scheduled use). |
@@ -40,12 +40,13 @@ humble-bundle-keys [OPTIONS]
 
 | Value | Behaviour |
 | --- | --- |
-| `auto` (default) | Try the JSON API; if it fails (it returns 404 on the redesigned site), read the redesigned library pages; if those are unavailable, fall back to the DOM scraper. |
+| `auto` (default) | Try the JSON API; if it fails (it returns 404 on the redesigned site), read the redesigned library pages. If those can't be read either, the run stops with advice to run `diagnose` (exit code 1). |
 | `api` | JSON API only (old site). Fails loudly on error. |
 | `library` | Read every key on the redesigned `/home/library` pages in one request. Read-only: never reveals keys. Use `--browser-claim --membership-only <month>` to reveal. |
-| `dom` | Scrape the old `/home/keys` table. On the redesigned site `/home/keys` redirects to `/home/library`; the scraper notices and stops within seconds, pointing to `--scraper library`. |
 
 See [[Redesigned Site]] for what changed in November 2026.
+
+`--scraper dom`, which read the old `/home/keys` table, was removed in v0.10.6 along with that scraper. It now stops before opening a browser and points to `--scraper library`.
 
 ## Cache flags
 
@@ -78,10 +79,9 @@ These apply to the API path only.
 | --- | --- |
 | `--headless` / `--no-headless` | Run the scraping browser headless (default). First-time login is always headed. |
 | `--polite-delay-ms N` | Delay between key reveals on the API path, in ms. Default: 800. |
-| `--expand-bundles` | DOM scraper (old site): also click "GET MY GAMES" / "REDEEM ALL ON YOUR ACCOUNT" for bundles still pending claim. Off by default. |
-| `--max-pages N` | DOM scraper: stop after N pages. For debugging. |
-| `--debug-dir PATH` | Save screenshots and HTML dumps here when scraping hits an error. |
 | `--version` | Print the version and exit. |
+
+`--expand-bundles`, `--max-pages` and `--debug-dir` drove the old keys page. Since v0.10.6 they are hidden from `--help`, do nothing, and print a note saying so; a later version will remove them. For debug captures, use [[Diagnose Command]].
 
 ## Subcommands
 

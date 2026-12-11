@@ -26,9 +26,9 @@ More in [[Authentication]].
 
 ---
 
-### "0 rows" or "nothing for the DOM scraper to read" on the redesigned site
+### "0 rows" or "Couldn't read your library" on the redesigned site
 
-Humble's library moved to `/home/library` in November 2026 and the old order API returns 404. Upgrade to v0.7.0 and run without `--scraper` (or with `--scraper library`). `--scraper api` and `--scraper dom` only work on the old site. See [[Redesigned Site]].
+Humble's library moved to `/home/library` in November 2026 and the old order API returns 404. Upgrade to v0.7.0 and run without `--scraper` (or with `--scraper library`). `--scraper api` only works on the old site. If v0.10.6 or later says "Couldn't read your library", run `humble-bundle-keys diagnose -v` and attach `safe-to-share.zip` to an issue. See [[Redesigned Site]].
 
 ---
 

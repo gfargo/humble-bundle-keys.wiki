@@ -6,7 +6,7 @@ Thanks for poking at this project! Issues and PRs are welcome.
 
 The most fragile parts of `humble-bundle-keys` are:
 
-1. **DOM selectors** (`browser_choice.py`, `scraper.py`) — break when Humble redesigns
+1. **Page parsing and selectors** (`nextjs_choice.py`, `browser_choice.py`) — break when Humble redesigns
 2. **Undocumented API shapes** (`api.py`, `choice.py`) — break when Humble changes their backend
 
 Both will eventually break. The fastest path to a fix is a captured **diagnose bundle** (see [[Diagnose Command]]).

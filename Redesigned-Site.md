@@ -32,7 +32,7 @@ pip install -U humble-bundle-keys
 - **`--claim-choice`** needs the old order JSON. With no API it prints an error and claims nothing.
 - **`--browser-claim` without `--membership-only`** used the order list to find months. On the new site, name the month.
 - **`--scraper api`** fails, because the order API is gone.
-- **`--scraper dom`** reads the old keys table. It now notices the redirect to `/home/library` and stops within seconds, pointing you to `--scraper library`.
+- **`--scraper dom`** read the old keys table. It was removed in v0.10.6 and now stops with a pointer to `--scraper library`. `--expand-bundles`, `--max-pages` and `--debug-dir`, which only drove that page, do nothing.
 - The old per-key reveal (`POST /humbler/redeemkey` for each entry in the order list) has nothing to start from. Reveal keys one month at a time with `--browser-claim --membership-only`.
 
 ---

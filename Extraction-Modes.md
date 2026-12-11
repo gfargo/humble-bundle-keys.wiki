@@ -19,9 +19,9 @@ Which ones apply depends on which version of Humble's site you see. In November 
 
 1. **JSON API (old site).** Lists all your orders via `GET /api/v1/user/order`, pulls metadata for every game, and POSTs to `/humbler/redeemkey` for any unrevealed-but-pre-allocated entry to unmask the key.
 2. **Library scan (redesigned site).** Used once the API answers 404. Reads every key in `/home/library` in one request (1,521 entries in about 10 seconds on a real account). **Read-only**: it never reveals anything, so unrevealed keys come out with an empty `key` and `key_status` = `unrevealed`.
-3. **DOM scraper (old site).** Last resort: scrapes the `/home/keys` table. On the redesigned site it sees the redirect to `/home/library` and stops within seconds.
+If neither works, the run stops and suggests running `diagnose`. (A third fallback, a DOM scraper for the old `/home/keys` table, was removed in v0.10.6.)
 
-Force one path with `--scraper api`, `--scraper library` or `--scraper dom`.
+Force one path with `--scraper api` or `--scraper library`.
 
 **Speed**: Fast. The API path is mostly GETs plus ~1s per reveal POST. The library scan is a single request.
 

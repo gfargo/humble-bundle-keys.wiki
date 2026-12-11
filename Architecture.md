@@ -23,11 +23,8 @@
                      └────────────────────────────────────┘          │
                                │ LibraryUnavailable                  │
                                ▼                                     │
-                     ┌─ KeysScraper (DOM, old site) ──────┐          │
---scraper dom ───────┤  read the /home/keys table         │── rows ──┤
-                     │  stops early if redirected to      │          │
-                     │    /home/library                   │          │
-                     └────────────────────────────────────┘          │
+                     run stops: "Couldn't read your library",        │
+                     run diagnose (exit code 1)                      │
                                                                      │
                      ┌─ ChoiceClaimer (old site) ─────────┐          │
 --claim-choice ──────┤  POST /humbler/choosecontent       │── rows ──┤
@@ -57,9 +54,9 @@
 
 1. **API.** `ApiScraper` calls `GET /api/v1/user/order`. Any HTTP status of 400 or above raises `ApiError`; on the redesigned site this is a 404.
 2. **Library.** `nextjs_choice.scrape_library` reads every key from `/home/library`. If the search request can't be captured or repeated it raises `LibraryUnavailable`.
-3. **DOM.** `KeysScraper` loads `/home/keys`. On the new site that URL redirects to `/home/library`; the scraper sees the redirect and returns no rows within seconds, with a log message pointing to `--scraper library`.
+If the library can't be read either, the run stops with a message to run `diagnose` and exits with code 1. Until v0.10.6 a third path, a DOM scraper for the old `/home/keys` table, came last; it was removed because that page no longer exists.
 
-`--scraper api`, `--scraper library` and `--scraper dom` run one path and fail loudly if it fails.
+`--scraper api` and `--scraper library` run one path and fail loudly if it fails.
 
 ---
 
@@ -89,12 +86,6 @@ The redesigned library lists items through a Next.js server action, `filterUserL
 - Entries without a key (download-only items) are dropped.
 - If the results don't add up to Humble's reported total, a warning is logged.
 - Nothing is revealed. Unrevealed keys are written with an empty `key`.
-
-### KeysScraper (DOM, old site)
-
-**Module**: `humble_bundle_keys/scraper.py`
-
-Reads the old `/home/keys` table. Kept for accounts that still see the old site. After loading `/home/keys` it checks the final URL; if it landed on `/home/library` instead, it stops with a pointer to `--scraper library` rather than waiting about 20 seconds for table selectors that no longer exist.
 
 ### ChoiceClaimer (`--claim-choice`, old site)
 
@@ -186,7 +177,7 @@ humble_bundle_keys/
 ├── nextjs_choice.py      Library scan + Choice month reveals on the Next.js site
 ├── choice.py             ChoiceClaimer — two-step Choice claim via API (old site)
 ├── browser_choice.py     BrowserChoiceClaimer — /membership/<slug> claim (old site)
-├── scraper.py            DOM scraper for /home/keys (old site; detects the redirect)
+├── platforms.py          Store names as Humble writes them → the CSV's platform values
 ├── expiry.py             key_status and reveal-deadline parsing
 ├── diagnose.py           Sanitized debug-capture subcommand
 ├── exporter.py           CSV writer + merge-with-existing

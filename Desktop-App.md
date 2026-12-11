@@ -88,11 +88,11 @@ If the file you choose already exists, the export merges into it, so keys saved 
 
 When it finishes, the status line says how many keys it saved, where, and how long it took. The Activity panel also gives the split, for example "Saved 12 keys to keys.csv. 6 revealed, 4 unrevealed, 2 expired.", counted the same way as the table's filter chips (v0.8.4+). **Open a CSV…** reports the same split. If the export fails, the status line says so and the Activity panel says what to do next.
 
-The app remembers the last CSV it wrote and shows it again the next time it opens. **Open a CSV…** loads any CSV the tool wrote, including one from the CLI.
+The app remembers the last CSV it wrote and shows it again the next time it opens. **Open a CSV…** loads any CSV the tool wrote, including one from the CLI. You can also drop a CSV on the window (v0.10.6+); anything else dropped there is refused with a note in Activity.
 
 ### Your keys
 
-The table shows each key's **Title**, **Store** (Steam, GOG, Epic...), **Bundle**, **Status** (Revealed, Unrevealed or Expired) and **Reveal by** (the deadline, or — if there is none). Click a column heading to sort by it. Click a game's title (marked ↗) to open that key's page on humblebundle.com in your browser; titles in Expiring soon work the same way.
+The table shows each key's **Title**, **Store** (Steam, GOG, Epic...), **Bundle**, **Status** (Revealed, Unrevealed or Expired) and **Reveal by** (the deadline, or — if there is none). Click a column heading to sort by it, or Tab to it and press Enter or Space (v0.10.6+). Sorting ignores case and reads numbers in titles as numbers, so "Game 2" comes before "Game 10"; keys with no deadline stay at the bottom either way. Click a game's title (marked ↗) to open that key's page on humblebundle.com in your browser; titles in Expiring soon work the same way.
 
 Humble sometimes lists the same game more than once in one bundle: a second copy, or a gift copy. Each is its own entry with its own key, so the table keeps them all and labels them **copy 1 of 2**, **copy 2 of 2** under the title. Click each title to compare them on humblebundle.com. The search box matches titles and bundles; the chips filter by status and show how many keys each has. With nothing loaded, the table offers **Export my keys** and **Open a CSV…**.
 
