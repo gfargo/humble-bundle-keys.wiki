@@ -1,6 +1,6 @@
 # Desktop App
 
-> **Preview.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.10.3. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel. v0.10.0 added revealing one key at a time. v0.10.1 made titles open their Humble page and made a failed reveal say what the page showed. v0.10.2 labels copies of the same game. v0.10.3 makes the reveal dialog name which copy it reveals.
+> **Preview.** The window covers the common jobs. Every other option is still CLI-only. This page describes v0.11.0. v0.8.1 reworded the window and moved the reveal confirmation into it; v0.8.2 fixed signing in with 2FA; v0.8.3 stopped the export summary counting expired keys as unrevealed; v0.8.4 added the full revealed / unrevealed / expired split to the Activity log; v0.8.5 fixed an expired sign-in passing the sign-in check and added a warning when the Intel build runs on an Apple silicon Mac; v0.9.0 added the About panel, an update check, the File and Help menus and the footer. v0.9.2 put the app icon in the header and the About panel. v0.10.0 added revealing one key at a time. v0.10.1 made titles open their Humble page and made a failed reveal say what the page showed. v0.10.2 labels copies of the same game. v0.10.3 makes the reveal dialog name which copy it reveals. v0.11.0 added **Reveal all unrevealed…**.
 
 The desktop app is a small window over the same code the CLI runs. It can:
 
@@ -8,7 +8,7 @@ The desktop app is a small window over the same code the CLI runs. It can:
 - **Export my keys**: read every key in your library and save it as a CSV. If the file already exists, the export merges into it.
 - Show **Your keys** in a table you can search and filter by status (Revealed, Unrevealed, Expired).
 - List **Expiring soon**: unrevealed keys whose reveal deadline falls within the next 7, 30, 90 or 365 days.
-- **Reveal one key**, or **a whole Choice month**, after you confirm.
+- **Reveal one key**, **a whole Choice month**, or **every unrevealed key at once**, after you confirm.
 
 It reads the redesigned library (`/home/library`), the same as `humble-bundle-keys --scraper library`. See [[Redesigned Site]].
 
@@ -126,6 +126,20 @@ This works for Choice, Monthly and bundle keys alike. The link only appears on r
 
 This is the same flow as `humble-bundle-keys --browser-claim --membership-only <month>`. See [[Choice Claim Flow]].
 
+### Reveal all unrevealed keys
+
+From v0.11.0, **Reveal all N unrevealed…** in the toolbar (or **File → Reveal All Unrevealed Keys…**) reveals every unrevealed key in the table in one go: Choice and Monthly keys and bundle keys alike. The button shows how many keys it will reveal.
+
+**This changes your Humble account.** A revealed key can't be un-revealed, and Humble counts each game as claimed once its key is shown. See [[What's Claimable]].
+
+1. Click **Reveal all N unrevealed…**. Before any browser opens, the app asks **Reveal all N unrevealed keys?** and says roughly how long it will take: about 15 seconds a key. **Keep hidden** (or Esc) cancels; **Reveal N keys** goes ahead. If no CSV is open yet, the app asks where to save one first.
+2. A visible browser window opens and reveals the keys one at a time, the ones that expire soonest first, with about 3 seconds between keys. The Activity panel shows each key as it goes. Leave the window open.
+3. **Each key is merged into the CSV as soon as it's revealed.** Click **Stop** next to the button to end the run after the current key. If the run stops for any reason (Stop, a closed window, a crash), every key revealed so far is already saved, and the next Reveal all carries on with the rest.
+
+A key the app can't reveal is skipped and named in the Activity panel; reveal it from its title on humblebundle.com. Three errors in a row (usually an expired sign-in: click **Check sign-in**) end the run. The app never reveals more keys than the number it asked about. Unrevealed rows from a CSV written before v0.7 don't link to their own library page, so Reveal all counts them, skips them, and says to click **Export my keys** again.
+
+It works from the loaded table, not from Humble's order list (which Humble removed in November 2026), so export or open your CSV first to reveal everything your library holds.
+
 Only one action runs at a time: the buttons are disabled while one is running.
 
 ### Updates
@@ -149,7 +163,7 @@ The menu bar has:
 
 | Menu | Items |
 | --- | --- |
-| File | Open a CSV…, Export My Keys… |
+| File | Open a CSV…, Export My Keys…, Reveal All Unrevealed Keys… |
 | Help | Humble Bundle Keys Help (this page), Report a Problem…, Open Log Folder, Sponsor on GitHub…, Work with Me…, About Humble Bundle Keys |
 | Humble Bundle Keys (macOS) | Check for Updates… |
 
