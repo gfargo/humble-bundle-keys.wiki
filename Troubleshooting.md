@@ -106,6 +106,14 @@ To speed things up:
 
 ---
 
+### A key shows "Unavailable", or "Humble is out of keys"
+
+From v0.11.1. **Unavailable** means the key's page in your Humble library says "page not found", while Humble's library list still shows the game (often with a deadline months away). Humble does this when it withdraws a game from a month; Streets of Rage 4 from December 2025 Humble Choice is one reported case. Retrying won't help, so the app stops offering it until your next export rechecks it. If many keys turn Unavailable at once, check your sign-in (an expired session can also show "page not found"), then export again. If the page really is gone, contact Humble support.
+
+**Out of keys** means Humble showed "Unable to Redeem: this is temporarily out of stock". The key stays Unrevealed; Humble says it emails you when it's back. Try again later.
+
+---
+
 ### Desktop app problems
 
 Gatekeeper and SmartScreen warnings, a blank window on Linux, and "No browser found" are covered on [Desktop App → Troubleshooting](Desktop-App#troubleshooting).
