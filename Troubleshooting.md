@@ -112,6 +112,8 @@ From v0.11.1. **Unavailable** means the key's page in your Humble library says "
 
 **Out of keys** means Humble showed "Unable to Redeem: this is temporarily out of stock". The key stays Unrevealed; Humble says it emails you when it's back. Try again later.
 
+To send a run log with a report, use **Help → Open Log Folder** in the desktop app. It opens `~/.humble-bundle-keys/runs/` (on Windows `C:\Users\<you>\.humble-bundle-keys\runs\`), which holds the 20 most recent logs, one per launch; error messages in the app name the file. Keys appear only as their first five characters, but the log is a full debug log, so look it over before posting it publicly.
+
 ---
 
 ### Desktop app problems
