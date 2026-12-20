@@ -112,6 +112,8 @@ From v0.11.1. **Unavailable** means the key's page in your Humble library says "
 
 **Out of keys** means Humble showed "Unable to Redeem: this is temporarily out of stock". The key stays Unrevealed; Humble says it emails you when it's back. Try again later.
 
+**"The browser window closed before the app was done with it"** (v0.11.3+; before that, "Target page, context or browser has been closed"): the reveal window was closed, or Chrome quit, while the app was still using it. Reveals and exports open a visible window that closes by itself when the task ends; leave it open until then. Anything already revealed is saved in the CSV, and Reveal all stops at once and says how far it got.
+
 To send a run log with a report, use **Help → Open Log Folder** in the desktop app. It opens `~/.humble-bundle-keys/runs/` (on Windows `C:\Users\<you>\.humble-bundle-keys\runs\`), which holds the 20 most recent logs, one per launch; error messages in the app name the file. Keys appear only as their first five characters, but the log is a full debug log, so look it over before posting it publicly.
 
 ---
