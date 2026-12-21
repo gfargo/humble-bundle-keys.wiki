@@ -53,6 +53,8 @@ A small number get stuck in a "Humble says I claimed this but no key materialize
 
 Some games are delivered to your Epic Games library directly — no key exists. Humble's UI shows a "Get on Epic" button that links your accounts. There is nothing to extract into a CSV.
 
+**On the redesigned library (v0.12.0+).** The entry's page shows **Redeem on Epic Games** instead of Reveal. The library export can't tell these apart from keys yet, so they first appear as `unrevealed`. The first reveal that opens one marks it `key_status=keyless` and stops there, without clicking anything. From then on it's never offered for Reveal or counted in Reveal all, and the mark survives later exports. The desktop app shows it as **On Epic**, with a **No key** chip. It stays in Expiring soon with **Redeem on Humble ↗**, because it can still pass its redeem-by date. The tool never redeems these itself: that would mean signing in to Epic. Not every Epic game is keyless: some, like Fort Solis (January 2025 Humble Choice), come with an Epic key and reveal normally.
+
 ### `freegame` — Free-game promos
 
 **Pattern**: `*_freegame_steam`.

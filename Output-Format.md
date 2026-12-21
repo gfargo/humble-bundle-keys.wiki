@@ -17,7 +17,7 @@ The tool writes `humble-bundle-keys.csv` (or the path specified by `--output`) w
 | `redeemed_on_humble` | `true` | Whether the key has been "revealed" on Humble's side |
 | `os_support` | `Windows` | Supported operating systems |
 | `humble_url` | `https://www.humblebundle.com/home/library/content/<id>` (redesigned site) or `https://www.humblebundle.com/downloads?key=…` (old site) | Direct link to this entry on Humble |
-| `key_status` | `unrevealed` | `revealed`, `unrevealed`, `expired` or `unavailable`. See below. |
+| `key_status` | `unrevealed` | `revealed`, `unrevealed`, `expired`, `unavailable` or `keyless`. See below. |
 
 `key_status` is the last column, so tools that read columns by position keep working.
 
@@ -28,6 +28,7 @@ The tool writes `humble-bundle-keys.csv` (or the path specified by `--output`) w
 | `revealed` | The `key` column holds the key. It stays `revealed` after the deadline passes, since you already have the key. |
 | `unrevealed` | Not revealed yet, and either there's no deadline or it hasn't passed. You can still reveal it. |
 | `expired` | Never revealed, and past Humble's reveal deadline. The key can no longer be revealed. |
+| `keyless` | No key exists: Humble delivers the game straight to a linked store account ("Redeem on Epic Games"). Set by a reveal that found the Redeem button (v0.12.0+), and kept by later exports. It still has a redeem-by date, so the expiry warning keeps listing it; redeem it on humblebundle.com. |
 | `unavailable` | Never revealed, and a reveal (v0.11.1+) found that Humble's page for it says "page not found": Humble has withdrawn it, though the library list may still show it. The next export re-reads Humble's list and clears it; a later reveal marks it again if it's still gone. |
 
 It is recomputed every time the CSV is written, so a key whose deadline passed since the last run turns `expired`, and one revealed since turns `revealed`. An older CSV passed through `--merge` gains the column.
