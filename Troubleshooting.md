@@ -28,7 +28,11 @@ More in [[Authentication]].
 
 ### "0 rows" or "Couldn't read your library" on the redesigned site
 
-Humble's library moved to `/home/library` in November 2026 and the old order API returns 404. Upgrade to v0.7.0 and run without `--scraper` (or with `--scraper library`). `--scraper api` only works on the old site. If v0.10.6 or later says "Couldn't read your library", run `humble-bundle-keys diagnose -v` and attach `safe-to-share.zip` to an issue. See [[Redesigned Site]].
+Humble's library moved to `/home/library` in November 2026 and the old order API returns 404. Upgrade to v0.7.0 and run without `--scraper` (or with `--scraper library`). `--scraper api` only works on the old site. 
+
+**"Oops, something went wrong!"** (or, before v0.12.0, "Timeout 30000ms exceeded" during an export) means Humble's own library page failed after it loaded. From v0.12.1 the tool loads it once more, then tries again in a visible browser window; leave that window open. With `--no-interactive` it never opens a window, so add `--no-headless` there if you have a display.
+
+If it still says "Couldn't read your library", attach the run log to an issue: it records what the page showed and the HTTP status Humble answered with. On the command line, also run `humble-bundle-keys diagnose -v` and attach `safe-to-share.zip` to an issue. See [[Redesigned Site]].
 
 ---
 
@@ -61,7 +65,7 @@ humble-bundle-keys diagnose --membership-page <slug> -v
 
 Read the categorization in the summary. Most of these are structurally not auto-redeemable (vouchers, keyless, software bundles). See [[What's Claimable]] for the full breakdown.
 
-The `choice` category is fixable via `--browser-claim`. The summary now prints a copy-pasteable re-run command with the exact flags and membership slug needed.
+This only happens on the old site. The `choice` category is fixable via `--browser-claim`. The summary now prints a copy-pasteable re-run command with the exact flags and membership slug needed.
 
 **Note**: Entries categorized as `softwarebundle`, `voucher`, `keyless`, or `freegame` are now pre-skipped before attempting a reveal POST — they won't appear as errors or silent-no-key entries. Instead, they show up in a separate "Pre-skipped" line in the summary.
 
@@ -111,6 +115,10 @@ To speed things up:
 From v0.11.1. **Unavailable** means the key's page in your Humble library says "page not found", while Humble's library list still shows the game (often with a deadline months away). Humble does this when it withdraws a game from a month; Streets of Rage 4 from December 2025 Humble Choice is one reported case. Retrying won't help, so the app stops offering it until your next export rechecks it. If many keys turn Unavailable at once, check your sign-in (an expired session can also show "page not found"), then export again. If the page really is gone, contact Humble support.
 
 **Out of keys** means Humble showed "Unable to Redeem: this is temporarily out of stock". The key stays Unrevealed; Humble says it emails you when it's back. Try again later.
+
+**"Humble has signed you out"** (v0.12.1+): the sign-in ended part way, so the run stopped. Sign in again and run it again; keys already revealed are saved. In v0.11.1 to v0.12.0 this could mark the remaining keys Unavailable by mistake. An export clears those marks.
+
+**"Couldn't write to ...csv"** (v0.12.1+): another program has the file open, usually Excel on Windows. Close it there. The keys are kept, and written with the next one.
 
 **"The browser window closed before the app was done with it"** (v0.11.3+; before that, "Target page, context or browser has been closed"): the reveal window was closed, or Chrome quit, while the app was still using it. Reveals and exports open a visible window that closes by itself when the task ends; leave it open until then. Anything already revealed is saved in the CSV, and Reveal all stops at once and says how far it got.
 

@@ -12,12 +12,12 @@ The tool categorizes each unrevealed entry by inspecting its `tpk.machine_name` 
 
 **Pattern**: `*_choice_steam`, `*_row_choice_steam`, `*_naeu_choice_steam`, `*_choice_epic_keyless`, and the typo'd `*_hoice_steam`.
 
-These are subscription games where the key hasn't been allocated yet on Humble's side. The tool can claim them via either:
+These are subscription games where the key hasn't been allocated yet on Humble's side. On the redesigned site, `--reveal-all` (v0.13.0+) reveals them along with everything else. On the old site, the tool claims them via either:
 
 - `--claim-choice` — fast, API-only, two-step POST flow
 - `--browser-claim` — slower, drives the membership page UI, catches cases the API path can't
 
-**If you see `choice: N` in the summary**, the tool now prints a copy-pasteable re-run command:
+**If you see `choice: N` in the summary** (old site only), the tool now prints a copy-pasteable re-run command:
 
 ```bash
 # The summary will suggest something like:
@@ -93,13 +93,13 @@ Anything that doesn't match a known pattern. Paste the line into a GitHub issue 
 
 | Category | Auto-claimable? | Action needed |
 | --- | --- | --- |
-| `choice` | ✅ | Re-run with `--browser-claim` |
+| `choice` | ✅ | `--reveal-all` (old site: `--browser-claim`) |
 | `monthly` | ⚠️ Most work | Stuck ones need Humble support |
 | `bundle` | ✅ Should work | File an issue if it doesn't |
 | `freegame` | ❌ Not yet | Feature request |
-| `keyless` | ❌ No key exists | Nothing to do |
+| `keyless` | ❌ No key exists | Redeem it on humblebundle.com |
 | `softwarebundle` | ❌ Vendor-specific | Claim manually |
 | `voucher` | ❌ Not a game key | Claim manually |
 | `other` | ❓ Unknown | File an issue |
 
-After a complete `humble-bundle-keys --browser-claim` run, you'll see most of your library in the CSV. The holdouts in the summary are categorized so you know which need follow-up vs. which are inherent to how Humble distributes that specific item.
+After a complete `humble-bundle-keys --reveal-all` run, you'll see most of your library in the CSV. The holdouts in the summary are categorized so you know which need follow-up vs. which are inherent to how Humble distributes that specific item.

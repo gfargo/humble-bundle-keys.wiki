@@ -17,14 +17,15 @@ humble-bundle-keys [OPTIONS]
 | `-v` / `-vv` | Bump console verbosity. The on-disk log always captures DEBUG regardless. |
 | `-y` / `--yes` | Skip confirmation prompts (for CI/scheduled use). |
 
-## Choice claim flags
+## Reveal and claim flags
 
 | Flag | Description |
 | --- | --- |
+| `--reveal-all` | v0.13.0+. Reveal every unrevealed key in the library, soonest deadline first, in a visible browser window. Asks first unless `-y`. Always merges into `--output`, after every key. `--dry-run` lists the keys instead. Can't be combined with `--claim-choice`, `--browser-claim`, `--membership-only`, `--no-reveal` or `--scraper api`. Exit code: 1 if the run ended early (window closed, signed out, repeated errors) or the CSV can't be written, 130 on Ctrl-C. |
 | `--claim-choice` | Run the API-based two-step Choice claim flow. |
 | `--browser-claim` | Old site: drive `/membership/<slug>` pages in the browser to claim games. Redesigned site: needs `--membership-only`, and reveals that month's keys on `/home/library`. |
 | `--membership-only SLUG` | With `--browser-claim`, restrict to one month (e.g. `may-2025`). Required on the redesigned site. A value that isn't `<month>-<year>` is rejected before the browser starts (exit code 2). |
-| `--max-claims N` | Hard cap on Choice claims per run. Default: 100. On the redesigned site it caps Reveal clicks, not rows. |
+| `--max-claims N` | Hard cap on reveals and claims per run, `--reveal-all` included. Default: 100. It caps attempts, not rows. |
 | `--claim-delay-s N` | Polite delay between claims. Default: 3.0 seconds. |
 
 ## Output flags
@@ -151,6 +152,9 @@ humble-bundle-keys -v
 
 # Redesigned site: whole library, merged into an older CSV
 humble-bundle-keys --scraper library --merge
+
+# Reveal every unrevealed key, up to 200
+humble-bundle-keys --reveal-all --max-claims 200
 
 # Reveal one month's keys (works on both sites)
 humble-bundle-keys --browser-claim --membership-only may-2025 -v

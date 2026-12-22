@@ -37,7 +37,7 @@ Deadlines are read in every format the scrapers produce: ISO timestamps from the
 
 ### Expiry warning
 
-After each run the tool lists unrevealed keys whose deadline falls within the next 30 days, soonest first, and counts keys that already expired unrevealed. Change the window with `--expiring-within DAYS`; `--expiring-within 0` turns it off. To reveal a listed key, run `--browser-claim --membership-only <month>` for its month.
+After each run the tool lists unrevealed keys whose deadline falls within the next 30 days, soonest first, and counts keys that already expired unrevealed. Change the window with `--expiring-within DAYS`; `--expiring-within 0` turns it off. To reveal the listed keys, run `--reveal-all`, or `--browser-claim --membership-only <month>` for one month.
 
 ## Platform values
 

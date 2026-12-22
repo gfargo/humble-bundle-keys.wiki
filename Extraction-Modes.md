@@ -6,7 +6,7 @@ Which ones apply depends on which version of Humble's site you see. In November 
 
 | Your account sees | Read the library | Reveal / claim keys |
 | --- | --- | --- |
-| **Redesigned site** (`/home/keys` redirects to `/home/library`) | `humble-bundle-keys` (library scan, read-only) | `--browser-claim --membership-only <month>`, one month at a time |
+| **Redesigned site** (`/home/keys` redirects to `/home/library`) | `humble-bundle-keys` (library scan, read-only) | `--reveal-all` for everything, or `--browser-claim --membership-only <month>` for one month |
 | **Old site** (`/home/keys` table) | `humble-bundle-keys` (API path, reveals as it goes) | `--claim-choice`, `--browser-claim` |
 
 ---
@@ -76,6 +76,19 @@ There's no order list to find months in, so name the month with `--membership-on
 
 ---
 
+## Reveal everything (`--reveal-all`, redesigned site)
+
+**Command**: `humble-bundle-keys --reveal-all` (v0.13.0+). The desktop app's **Reveal all** does the same.
+
+Runs the library scan, then opens each unrevealed key's page in one visible browser window and clicks **Reveal**, soonest deadline first, about 15 seconds a key. Bundle, Monthly and Choice keys all work the same way.
+
+- Asks before it starts, with the number of keys. `-y` skips the question.
+- Merges each key into the CSV as soon as it's revealed.
+- A withdrawn game is marked `unavailable`, and a game delivered to an Epic account is marked `keyless`. Later runs skip `keyless` ones.
+- Stops if the window closes, Humble signs you out, or three errors happen in a row.
+
+---
+
 ## Comparison table
 
 | Aspect | Default (API, old site) | Default (library scan, new site) | `--claim-choice` (old site) | `--browser-claim` |
@@ -102,7 +115,10 @@ Humble gives recent Choice games a date by which the key must be revealed, rough
 # Every key in the library, merged into your existing CSV
 humble-bundle-keys --merge
 
-# Then reveal the months you care about, one at a time
+# Then reveal everything that's left
+humble-bundle-keys --reveal-all
+
+# Or only the months you care about
 humble-bundle-keys --browser-claim --membership-only may-2025 --merge
 ```
 

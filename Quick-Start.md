@@ -37,7 +37,21 @@ After the run, the tool lists unrevealed keys whose reveal deadline is within 30
 
 ### Redesigned site
 
-Reveal keys one month at a time:
+Reveal every unrevealed key you have (v0.13.0+):
+
+```bash
+# See the list first; this reveals nothing
+humble-bundle-keys --reveal-all --dry-run
+
+# Then reveal them, soonest deadline first
+humble-bundle-keys --reveal-all
+```
+
+- The tool says how many keys it found and asks you to type `yes`; `-y` skips that
+- Each key is merged into the CSV as soon as it's revealed, so Ctrl-C loses nothing
+- It stops after 100 keys; raise that with `--max-claims`
+
+Or reveal one month at a time:
 
 ```bash
 # Reveal every unrevealed, unexpired key from May 2025, then merge into your CSV
@@ -67,7 +81,7 @@ humble-bundle-keys --browser-claim --max-claims 200 --merge -v
 
 After the run:
 
-- **CSV**: `./humble-bundle-keys.csv`: one row per key, ready to sort, filter and paste. The `key_status` column says `revealed`, `unrevealed` or `expired`. See [[Output Format]]
+- **CSV**: `./humble-bundle-keys.csv`: one row per key, ready to sort, filter and paste. The `key_status` column says `revealed`, `unrevealed`, `expired`, `unavailable` or `keyless`. See [[Output Format]]
 - **Log**: `~/.humble-bundle-keys/runs/run-<timestamp>.log`: full DEBUG-level log for troubleshooting
 
 ## Next steps

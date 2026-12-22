@@ -23,6 +23,7 @@ pip install -U humble-bundle-keys
 | --- | --- | --- |
 | Export every key in the library | `humble-bundle-keys` | `--scraper auto` (the default) falls back to the library scan once the order API returns 404. Read-only: nothing is revealed. |
 | Same, forcing the library scan | `humble-bundle-keys --scraper library` | Skips the API attempt. |
+| Reveal every unrevealed key | `humble-bundle-keys --reveal-all` | v0.13.0+. Asks first, then opens a browser window. Saves each key as it goes, soonest deadline first. |
 | Reveal one Choice month | `humble-bundle-keys --browser-claim --membership-only may-2025` | Opens a browser window and clicks **Reveal** on each unrevealed, unexpired key of that month. |
 | Keep an older CSV's rows | add `--merge` | Rows written before the redesign are matched to the new library's rows. See [[Output Format]]. |
 | Warn about keys about to expire | on by default | `--expiring-within DAYS` sets the window (default 30, `0` turns it off). |
@@ -30,10 +31,10 @@ pip install -U humble-bundle-keys
 ## What no longer works
 
 - **`--claim-choice`** needs the old order JSON. With no API it prints an error and claims nothing.
-- **`--browser-claim` without `--membership-only`** used the order list to find months. On the new site, name the month.
+- **`--browser-claim` without `--membership-only`** used the order list to find months. On the new site, name the month, or use `--reveal-all` for everything.
 - **`--scraper api`** fails, because the order API is gone.
 - **`--scraper dom`** read the old keys table. It was removed in v0.10.6 and now stops with a pointer to `--scraper library`. `--expand-bundles`, `--max-pages` and `--debug-dir`, which only drove that page, do nothing.
-- The old per-key reveal (`POST /humbler/redeemkey` for each entry in the order list) has nothing to start from. Reveal keys one month at a time with `--browser-claim --membership-only`.
+- The old per-key reveal (`POST /humbler/redeemkey` for each entry in the order list) has nothing to start from. Use `--reveal-all`, or `--browser-claim --membership-only` for one month.
 
 ---
 
